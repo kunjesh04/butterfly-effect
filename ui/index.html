@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butterfly Effect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- IDLE STATE -->
+  <section id="state-idle" class="state active">
+    <div class="idle-container">
+      <div class="logo-mark">&#10022;</div>
+      <h1>What changed?</h1>
+      <p class="subtitle">Enter any historical pivot, what-if, or decision</p>
+
+      <div class="input-wrapper">
+        <textarea
+          id="pivot-input"
+          placeholder="What if Nikola Tesla was properly funded?"
+          rows="3"
+        ></textarea>
+        <button id="submit-btn" class="btn-primary">
+          Send the ripple
+          <span class="btn-icon">&#8594;</span>
+        </button>
+      </div>
+
+      <div class="chips">
+        <button class="chip" data-prompt="What if Nikola Tesla was properly funded?">What if Tesla was properly funded?</button>
+        <button class="chip" data-prompt="What if the Library of Alexandria never burned?">Library of Alexandria never burned</button>
+        <button class="chip" data-prompt="What if India was never colonized?">India was never colonized</button>
+        <button class="chip" data-prompt="What if the internet was invented in the 1800s?">Internet invented in 1800s</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOADING STATE -->
+  <section id="state-loading" class="state">
+    <div class="loading-container">
+      <div class="ripple-animation">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+        <div class="center-dot"></div>
+      </div>
+      <p id="loading-status" class="loading-status">Analyzing the pivot...</p>
+    </div>
+  </section>
+
+  <!-- RESULTS STATE -->
+  <section id="state-results" class="state">
+    <div class="results-container">
+      <header class="results-header">
+        <button id="start-over-btn" class="btn-ghost">&#8592; Start over</button>
+        <div class="pivot-display">
+          <span class="pivot-label">Pivot</span>
+          <p id="result-pivot"></p>
+        </div>
+        <div class="meta-chips">
+          <span id="result-domain" class="meta-chip domain-chip"></span>
+          <span id="result-era" class="meta-chip era-chip"></span>
+        </div>
+      </header>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="verdict-card" id="verdict-card">
+        <div class="verdict-header">
+          <span class="verdict-label">Historian's Verdict</span>
+          <span id="verdict-score-badge" class="verdict-badge"></span>
+        </div>
+        <p id="verdict-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
