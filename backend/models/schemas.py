@@ -5,6 +5,7 @@ from pydantic import BaseModel
 
 class RippleRequest(BaseModel):
     pivot: str
+    tone: str = "conversational"     # "academic" | "conversational" | "dramatic"
 
 
 class RippleNode(BaseModel):
@@ -12,8 +13,10 @@ class RippleNode(BaseModel):
     headline: str
     cause: str
     consequence: str
-    magnitude: str                  # "low" | "medium" | "high"
+    magnitude: str                   # "low" | "medium" | "high"
     second_order: Optional[str] = None
+    confidence: Optional[str] = None          # "high" | "medium" | "low" — model's historical confidence
+    verification_note: Optional[str] = None   # short explanation of confidence level
 
 
 class RippleResponse(BaseModel):
@@ -22,4 +25,5 @@ class RippleResponse(BaseModel):
     era: str
     ripples: list[RippleNode]
     verdict: str
-    verdict_score: str              # "positive" | "negative" | "chaotic"
+    verdict_score: str               # "positive" | "negative" | "chaotic"
+    tone: str = "conversational"

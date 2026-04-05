@@ -9,8 +9,12 @@ wheels/
 # Virtual environments
 .venv
 
+# CLAUDE
+.claude/
+
 # md
 project.md
+CLAUDE.md
 
 # env
 .env
