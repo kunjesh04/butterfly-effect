@@ -6,7 +6,7 @@
   <title>Butterfly Effect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
   <!-- IDLE STATE -->
   <section id="state-idle" class="state active">
     <div class="idle-container">
-      <div class="logo-mark">&#10022;</div>
+      <div class="logo-mark">&#10022; &nbsp; Butterfly Effect &nbsp; &#10022;</div>
       <h1>What changed?</h1>
       <p class="subtitle">Enter any historical pivot, what-if, or decision</p>
 
@@ -30,6 +30,16 @@
         </button>
       </div>
 
+      <div class="tone-selector">
+        <span class="tone-label">Tone</span>
+        <div class="tone-options">
+          <button class="tone-btn" data-tone="academic">Academic</button>
+          <button class="tone-btn active" data-tone="conversational">Conversational</button>
+          <button class="tone-btn" data-tone="dramatic">Dramatic</button>
+          <button class="tone-btn tone-btn--meme" data-tone="meme">🫠 Meme</button>
+        </div>
+      </div>
+
       <div class="chips">
         <button class="chip" data-prompt="What if Nikola Tesla was properly funded?">What if Tesla was properly funded?</button>
         <button class="chip" data-prompt="What if the Library of Alexandria never burned?">Library of Alexandria never burned</button>
@@ -42,6 +52,7 @@
   <!-- LOADING STATE -->
   <section id="state-loading" class="state">
     <div class="loading-container">
+      <p class="loading-pivot-display" id="loading-pivot-display"></p>
       <div class="ripple-animation">
         <div class="ring ring-1"></div>
         <div class="ring ring-2"></div>
@@ -49,7 +60,7 @@
         <div class="ring ring-4"></div>
         <div class="center-dot"></div>
       </div>
-      <p id="loading-status" class="loading-status">Analyzing the pivot...</p>
+      <p class="loading-teaser" id="loading-teaser">Sending the ripple&hellip;</p>
     </div>
   </section>
 
@@ -57,7 +68,19 @@
   <section id="state-results" class="state">
     <div class="results-container">
       <header class="results-header">
-        <button id="start-over-btn" class="btn-ghost">&#8592; Start over</button>
+        <div class="header-row">
+          <button id="start-over-btn" class="btn-ghost">&#10005; &nbsp;New pivot</button>
+          <div class="header-actions">
+            <button id="copy-text-btn" class="btn-ghost btn-icon-action" title="Copy as text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy
+            </button>
+            <button id="share-btn" class="btn-ghost btn-icon-action" title="Share link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share
+            </button>
+          </div>
+        </div>
         <div class="pivot-display">
           <span class="pivot-label">Pivot</span>
           <p id="result-pivot"></p>
@@ -65,17 +88,18 @@
         <div class="meta-chips">
           <span id="result-domain" class="meta-chip domain-chip"></span>
           <span id="result-era" class="meta-chip era-chip"></span>
+          <span id="result-tone" class="meta-chip tone-chip"></span>
         </div>
       </header>
 
       <div class="timeline" id="timeline"></div>
 
-      <div class="verdict-card" id="verdict-card">
-        <div class="verdict-header">
-          <span class="verdict-label">Historian's Verdict</span>
-          <span id="verdict-score-badge" class="verdict-badge"></span>
+      <div class="verdict-card" id="verdict-card" style="display:none">
+        <div class="verdict-score-bar" id="verdict-score-bar">
+          <span class="verdict-label">Historian&rsquo;s Verdict</span>
+          <span id="verdict-score-huge" class="verdict-score-huge"></span>
         </div>
-        <p id="verdict-text"></p>
+        <p id="verdict-text" class="verdict-text-main"></p>
       </div>
     </div>
   </section>
