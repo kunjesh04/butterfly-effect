@@ -6,9 +6,21 @@ const states = {
 };
 
 function showState(name) {
-  Object.values(states).forEach(el => el.classList.remove('active'));
-  states[name].classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const prev = Object.entries(states).find(([, el]) => el.classList.contains('active'));
+
+  // Exit the current state with a downward slide
+  if (prev && prev[0] !== name) {
+    const prevEl = prev[1];
+    prevEl.classList.add('exit-down');
+    setTimeout(() => {
+      prevEl.classList.remove('active', 'exit-down');
+    }, 420);
+  }
+
+  // Enter the new state
+  const next = states[name];
+  next.classList.add('active');
+  next.scrollTop = 0;
 }
 
 /* ─── Loading teaser ─────────────────────────────────────────────────── */
@@ -630,10 +642,12 @@ document.querySelectorAll('.chip').forEach(chip => {
 });
 
 document.getElementById('start-over-btn').addEventListener('click', () => {
-  if (activeBranchIdx !== null) {
-    closeBranch(activeBranchIdx);
-  }
+  if (activeBranchIdx !== null) closeBranch(activeBranchIdx);
+  // Clear the input so it feels fresh, not like going 'back'
+  document.getElementById('pivot-input').value = '';
   showState('idle');
+  // Focus the textarea after transition
+  setTimeout(() => document.getElementById('pivot-input').focus(), 550);
 });
 
 document.getElementById('share-btn').addEventListener('click', shareResult);

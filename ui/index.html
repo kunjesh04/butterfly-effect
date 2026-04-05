@@ -6,7 +6,7 @@
   <title>Butterfly Effect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
   <!-- IDLE STATE -->
   <section id="state-idle" class="state active">
     <div class="idle-container">
-      <div class="logo-mark">&#10022;</div>
+      <div class="logo-mark">&#10022; &nbsp; Butterfly Effect &nbsp; &#10022;</div>
       <h1>What changed?</h1>
       <p class="subtitle">Enter any historical pivot, what-if, or decision</p>
 
@@ -30,7 +30,6 @@
         </button>
       </div>
 
-      <!-- Tone selector -->
       <div class="tone-selector">
         <span class="tone-label">Tone</span>
         <div class="tone-options">
@@ -69,14 +68,14 @@
     <div class="results-container">
       <header class="results-header">
         <div class="header-row">
-          <button id="start-over-btn" class="btn-ghost">&#8592; Start over</button>
+          <button id="start-over-btn" class="btn-ghost">&#10005; &nbsp;New pivot</button>
           <div class="header-actions">
             <button id="copy-text-btn" class="btn-ghost btn-icon-action" title="Copy as text">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
               Copy
             </button>
             <button id="share-btn" class="btn-ghost btn-icon-action" title="Share link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               Share
             </button>
           </div>
@@ -96,8 +95,8 @@
 
       <div class="verdict-card" id="verdict-card" style="display:none">
         <div class="verdict-score-bar" id="verdict-score-bar">
-          <span id="verdict-score-huge" class="verdict-score-huge"></span>
           <span class="verdict-label">Historian&rsquo;s Verdict</span>
+          <span id="verdict-score-huge" class="verdict-score-huge"></span>
         </div>
         <p id="verdict-text" class="verdict-text-main"></p>
       </div>
