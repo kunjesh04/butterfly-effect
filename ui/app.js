@@ -93,7 +93,7 @@ function confidenceLabel(level) {
 }
 
 function toneBadgeLabel(tone) {
-  const labels = { academic: 'Academic', conversational: 'Conversational', dramatic: 'Dramatic' };
+  const labels = { academic: 'Academic', conversational: 'Conversational', dramatic: 'Dramatic', meme: '🫠 Meme' };
   return labels[tone] || tone;
 }
 

@@ -47,6 +47,18 @@ _SYSTEMS = {
         + _FACT_CAVEAT
         + _JSON_FORMAT
     ),
+    "meme": (
+        "You are a historically literate person who explains everything through internet culture. "
+        "Given a historical pivot, identify: "
+        "(1) the primary domain (one of: political, scientific, cultural, economic, military, technological, social) — "
+        "describe it like you're writing a meme caption, "
+        "(2) the era and geography — phrase it like a tweet location tag or a 'POV:' setup, "
+        "(3) 3-5 dependencies that would break — write each one like a one-liner that would go viral: "
+        "reference real people, institutions, and events but frame them with meme energy "
+        "(e.g. 'the Treaty of Versailles basically being the world's pettiest breakup text'). "
+        + _FACT_CAVEAT
+        + _JSON_FORMAT
+    ),
 }
 
 

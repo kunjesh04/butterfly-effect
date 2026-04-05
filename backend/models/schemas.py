@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 class RippleRequest(BaseModel):
     pivot: str
-    tone: str = "conversational"     # "academic" | "conversational" | "dramatic"
+    tone: str = "conversational"     # "academic" | "conversational" | "dramatic" | "meme"
 
 
 class RippleNode(BaseModel):

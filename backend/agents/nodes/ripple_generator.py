@@ -29,9 +29,12 @@ _SYSTEMS = {
         + _JSON_FORMAT
     ),
     "conversational": (
-        "You are a causal-chain historian. "
+        "You are a causal-chain historian with a talent for finding the non-obvious link. "
         "Given a historical pivot, generate exactly 5 to 7 causally linked consequences with timestamps. "
-        "Each consequence must explicitly reference the previous one — build a chain, not a list. "
+        "Each consequence must explicitly build on the previous — a chain, not a list. "
+        "Make headlines punchy and specific, not bland newspaper-ese. "
+        "At least one consequence should be genuinely counterintuitive: something a casual reader would not predict. "
+        "Prefer the unexpected mechanism over the obvious one when both exist. "
         + _FACT_CAVEAT
         + _JSON_FORMAT
     ),
@@ -43,6 +46,18 @@ _SYSTEMS = {
         + _FACT_CAVEAT
         + _JSON_FORMAT.replace("short title", "vivid, dramatic title")
         .replace("what actually changed in the world", "what changed in the world, told with weight")
+    ),
+    "meme": (
+        "You are a historically knowledgeable Twitter/Reddit user explaining history as a viral thread. "
+        "Given a historical pivot, generate exactly 5 to 7 causally linked consequences with timestamps. "
+        "Each must build on the last — a domino thread, not a listicle. "
+        "Write headlines like tweet titles or Reddit post headlines: punchy, lowercase-coded, maybe a bit unhinged. "
+        "Causes and consequences should feel like replies in a thread — conversational, specific, slightly chaotic. "
+        "Reference real events and people but frame them with internet energy "
+        "(e.g. 'Napoleon doing the ultimate speedrun of 'how to lose an empire'). "
+        "At least one consequence should be the kind of thing that would make someone reply 'wait this is actually real??'. "
+        + _FACT_CAVEAT
+        + _JSON_FORMAT.replace("short title", "punchy tweet-style title")
     ),
 }
 

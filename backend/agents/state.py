@@ -3,7 +3,7 @@ from typing import Optional, TypedDict
 
 class RippleState(TypedDict):
     user_input: str                    # Raw user input
-    tone: str                          # "academic" | "conversational" | "dramatic"
+    tone: str                          # "academic" | "conversational" | "dramatic" | "meme"
     domain: str                        # e.g. "political", "scientific", "cultural"
     era: str                           # e.g. "19th century Europe"
     key_dependencies: list[str]        # What breaks when the pivot happens

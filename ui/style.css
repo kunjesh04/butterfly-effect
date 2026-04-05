@@ -226,6 +226,9 @@ textarea::placeholder { color: var(--text-dim); }
   border-color: rgba(196,157,90,0.4);
   color: var(--gold);
 }
+.tone-btn--meme { border-color: rgba(255,100,130,0.25); color: rgba(255,140,160,0.8); }
+.tone-btn--meme:hover { border-color: rgba(255,100,130,0.5); color: rgb(255,140,160); }
+.tone-btn--meme.active { background: rgba(255,100,130,0.08); border-color: rgba(255,100,130,0.4); color: rgb(255,140,160); }
 
 /* ─── CHIPS ────────────────────────────────────────────────────────── */
 .chips {
